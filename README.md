@@ -2,7 +2,9 @@
 
 I'm a mathematics student who enjoys turning ideas from math and computer
 science into small, practical software projects. I'm currently studying
-Cambridge AS/A Level Computer Science and working toward a 4.0 GPA in 2026.
+Cambridge AS/A Level Computer Science.
+
+**[Explore my portfolio →](https://leepb-ai.github.io/leepb-ai/)**
 
 ## What I'm exploring
 
@@ -27,3 +29,18 @@ Cambridge AS/A Level Computer Science and working toward a 4.0 GPA in 2026.
 I learn by building, documenting what I discover, and revisiting early designs
 as my understanding improves. The healthcare-related projects are prototypes
 and research exercises, not clinical tools.
+
+## Portfolio site
+
+The static portfolio and interactive vector playground live in [`site/`](site/).
+The playground uses synthetic values in the browser; it sends no data anywhere.
+
+Preview it locally with:
+
+```bash
+python -m http.server 8000 --directory site
+```
+
+To publish, enable **GitHub Actions** as the Pages build source in the
+repository's **Settings → Pages**. The workflow in
+`.github/workflows/pages.yml` deploys the `site/` directory on pushes to `main`.
