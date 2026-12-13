@@ -38,5 +38,5 @@ jobs:
       - name: Check local portfolio links
         run: python scripts/check_site.py
       - name: Check public GitHub links
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         run: python scripts/check_site.py --external
