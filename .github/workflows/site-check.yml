@@ -1,0 +1,42 @@
+name: Validate portfolio
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "scripts/check_site.py"
+      - ".github/workflows/site-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/check_site.py"
+      - ".github/workflows/site-check.yml"
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test projectile physics
+        run: node --test site/tests/projectile-physics.test.mjs
+      - name: Check local portfolio links
+        run: python scripts/check_site.py
+      - name: Check public GitHub links
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        run: python scripts/check_site.py --external
