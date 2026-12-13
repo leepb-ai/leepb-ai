@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">leepb-ai — Math into software</title>
+  <desc id="description">A vector diagram and a dark green portfolio about mathematics, software, and practical experiments.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#090d0d"/>
+      <stop offset="1" stop-color="#17251e"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#72dfc4" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#72dfc4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0V52" fill="none" stroke="#d7e8dc" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <ellipse cx="872" cy="320" rx="340" ry="300" fill="url(#glow)"/>
+  <rect x="520" y="52" width="620" height="510" fill="url(#grid)"/>
+  <circle cx="830" cy="310" r="220" fill="none" stroke="#cbf27a" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="830" cy="310" r="148" fill="none" stroke="#72dfc4" stroke-opacity=".24" stroke-width="2" transform="rotate(-25 830 310) scale(1 .72)"/>
+  <path d="M615 458L1048 164" fill="none" stroke="#cbf27a" stroke-width="4"/>
+  <path d="M1029 164l25-5-8 24z" fill="#cbf27a"/>
+  <circle cx="830" cy="310" r="60" fill="#0c130f" stroke="#cbf27a" stroke-opacity=".45" stroke-width="2"/>
+  <text x="830" y="324" fill="#cbf27a" font-family="Georgia, serif" font-size="54" text-anchor="middle">Rⁿ</text>
+  <circle cx="710" cy="220" r="7" fill="#72dfc4"/>
+  <circle cx="1003" cy="340" r="6" fill="#cbf27a"/>
+  <text x="86" y="144" fill="#72dfc4" font-family="Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="5">MATHEMATICS × SOFTWARE</text>
+  <text x="82" y="273" fill="#edf3ee" font-family="Arial, sans-serif" font-size="78" font-weight="700">Math into</text>
+  <text x="82" y="368" fill="#cbf27a" font-family="Arial, sans-serif" font-size="78" font-weight="700">software.</text>
+  <text x="87" y="440" fill="#aebbb3" font-family="Arial, sans-serif" font-size="25">Curiosity, models, and working ideas.</text>
+  <text x="87" y="522" fill="#819087" font-family="Arial, sans-serif" font-size="20">leepb-ai.github.io/leepb-ai</text>
+</svg>

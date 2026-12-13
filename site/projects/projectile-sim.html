@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore projectile motion in an interactive browser demo. Compare ideal flight with a numerical model of quadratic air resistance."
+    >
+    <meta name="theme-color" content="#090d0d">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Projectile Sim — Math in motion">
+    <meta
+      property="og:description"
+      content="Change launch conditions and compare ideal flight with quadratic air resistance."
+    >
+    <meta
+      property="og:image"
+      content="https://leepb-ai.github.io/leepb-ai/assets/projectile-preview.svg"
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Projectile Sim — Math in motion</title>
+    <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="projectile-sim.css">
+    <script type="module" src="projectile-sim.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-frame">
+      <header class="topbar">
+        <a class="brand" href="../index.html" aria-label="leepb-ai home">
+          <span class="brand-mark" aria-hidden="true">l<span>.</span></span>
+          <span>leepb-ai</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="../index.html#work">Projects</a>
+          <a href="#model">The model</a>
+          <a href="#limits">Assumptions</a>
+        </nav>
+        <a
+          class="top-link"
+          href="https://github.com/leepb-ai/projectile-sim"
+          target="_blank"
+          rel="noreferrer"
+        >Source code <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="main">
+        <section class="projectile-hero section-wrap">
+          <div class="projectile-hero-copy">
+            <p class="eyebrow"><span class="pulse"></span> INTERACTIVE PHYSICS STUDY</p>
+            <h1>A ball's path,<br><span>made visible.</span></h1>
+            <p class="projectile-lede">
+              Change the launch conditions and see how a simple drag model
+              bends the familiar parabola. Every calculation runs in your
+              browser.
+            </p>
+            <a class="button button-primary" href="#simulator">Explore the simulator <span aria-hidden="true">↓</span></a>
+          </div>
+          <img
+            class="projectile-cover"
+            src="../assets/projectile-preview.svg"
+            alt="Ideal and air-resistance trajectories curving across a coordinate grid"
+            width="1200"
+            height="630"
+          >
+        </section>
+
+        <section class="section-wrap simulator-section" id="simulator" aria-labelledby="simulator-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 — CHANGE THE CONDITIONS</p>
+              <h2 id="simulator-title">Two models. One launch.</h2>
+            </div>
+            <p class="section-aside">The dashed path ignores air resistance; the bright path uses quadratic drag.</p>
+          </div>
+
+          <div class="simulator-card">
+            <div class="simulator-controls">
+              <label class="sim-control" for="speed">
+                <span class="sim-control-heading">Launch speed <output id="speed-value">35 m/s</output></span>
+                <small>Initial velocity · 5 to 80 m/s</small>
+                <input id="speed" type="range" min="5" max="80" step="1" value="35">
+              </label>
+              <label class="sim-control" for="angle">
+                <span class="sim-control-heading">Launch angle <output id="angle-value">45°</output></span>
+                <small>Above horizontal · 5° to 85°</small>
+                <input id="angle" type="range" min="5" max="85" step="1" value="45">
+              </label>
+              <label class="sim-control" for="gravity">
+                <span class="sim-control-heading">Gravity <output id="gravity-value">9.81 m/s²</output></span>
+                <small>Constant downward acceleration · 2 to 15 m/s²</small>
+                <input id="gravity" type="range" min="2" max="15" step="0.01" value="9.81">
+              </label>
+              <label class="sim-control" for="mass">
+                <span class="sim-control-heading">Mass <output id="mass-value">1.2 kg</output></span>
+                <small>Heavier objects decelerate less · 0.2 to 5 kg</small>
+                <input id="mass" type="range" min="0.2" max="5" step="0.1" value="1.2">
+              </label>
+              <label class="sim-control sim-control-wide" for="drag">
+                <span class="sim-control-heading">Drag coefficient <output id="drag-value">0.47</output></span>
+                <small>Quadratic air resistance · 0 (none) to 1.2</small>
+                <input id="drag" type="range" min="0" max="1.2" step="0.01" value="0.47">
+              </label>
+              <div class="simulator-actions">
+                <button class="button button-primary" id="animate" type="button">Animate trajectories</button>
+                <button class="button button-quiet" id="reset" type="button">Reset values</button>
+              </div>
+            </div>
+
+            <div class="simulator-visual">
+              <div class="plot-heading">
+                <span>TRAJECTORY · METRES</span>
+                <span class="plot-legend">
+                  <span><i class="legend-ideal"></i> Ideal</span>
+                  <span><i class="legend-drag"></i> With drag</span>
+                </span>
+              </div>
+              <canvas
+                id="trajectory-canvas"
+                role="img"
+                aria-label="Comparison of ideal projectile motion and motion with quadratic air resistance"
+                aria-describedby="trajectory-description"
+              ></canvas>
+              <p class="visually-hidden" id="trajectory-description" aria-live="polite"></p>
+              <div class="metrics" aria-label="Trajectory results">
+                <div><span>Ideal range</span><output id="ideal-range">—</output></div>
+                <div><span>With drag</span><output id="drag-range">—</output></div>
+                <div><span>Drag peak height</span><output id="drag-height">—</output></div>
+              </div>
+            </div>
+          </div>
+          <p class="simulator-note" id="simulation-note">
+            The model is illustrative: constant air density, fixed frontal area,
+            no wind, no spin. Results are not engineering guidance.
+          </p>
+        </section>
+
+        <section class="story-section" id="model" aria-labelledby="model-title">
+          <div class="section-wrap projectile-story">
+            <div>
+              <p class="eyebrow">02 — THE MODEL</p>
+              <h2 id="model-title">Start with the familiar parabola.</h2>
+              <p class="story-lede">
+                Without drag, horizontal speed stays constant while gravity
+                changes vertical speed. The equations give an exact reference
+                curve.
+              </p>
+              <div class="equation-card">
+                <code>x(t) = v₀ cos(θ) · t</code>
+                <code>y(t) = v₀ sin(θ) · t − ½ g t²</code>
+              </div>
+            </div>
+            <div class="model-steps">
+              <article class="story-step">
+                <span class="step-number">01</span>
+                <div><h3>Split the launch</h3><p>Resolve initial speed into horizontal and vertical components using the launch angle.</p></div>
+              </article>
+              <article class="story-step">
+                <span class="step-number">02</span>
+                <div><h3>Add quadratic drag</h3><p>When enabled, air resistance acts opposite velocity and grows with speed squared.</p></div>
+              </article>
+              <article class="story-step">
+                <span class="step-number">03</span>
+                <div><h3>Integrate and compare</h3><p>A fourth-order Runge–Kutta step advances the drag model; the vacuum equations remain the baseline.</p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-wrap limits-section" id="limits" aria-labelledby="limits-title">
+          <p class="eyebrow">03 — WHAT THIS LEAVES OUT</p>
+          <h2 id="limits-title">A useful model has boundaries.</h2>
+          <div class="limits-grid">
+            <p><strong>Constant atmosphere.</strong> Air density is fixed at 1.225 kg/m³; weather and altitude do not change it.</p>
+            <p><strong>Simple shape.</strong> The model uses a fixed 0.01 m² reference area and a chosen drag coefficient.</p>
+            <p><strong>Two dimensions.</strong> Wind, spin, lift, collisions, and changing ground height are not included.</p>
+          </div>
+          <p class="safety-note"><span aria-hidden="true">✳</span> This is a learning demo, not a validated engineering or safety tool.</p>
+          <a class="text-link" href="https://github.com/leepb-ai/projectile-sim" target="_blank" rel="noreferrer">Read the Python model and tests <span aria-hidden="true">↗</span></a>
+        </section>
+      </main>
+
+      <footer class="footer section-wrap">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">l<span>.</span></span><span>leepb-ai</span></a>
+        <p>Made with curiosity, math, and a browser.</p>
+        <a href="../index.html">Back to portfolio ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
