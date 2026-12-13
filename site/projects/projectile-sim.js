@@ -94,6 +94,24 @@ function drawPath(points, plot, color, dashed, progress) {
   context.setLineDash([]);
 }
 
+function drawProjectileMarker(points, plot, progress) {
+  if (progress >= 1) return;
+
+  const index = Math.min(points.length - 1, Math.floor((points.length - 1) * progress));
+  const point = points[index];
+  const x = plot.left + (point.xM / plot.maxX) * plot.width;
+  const y = plot.top + plot.height - (point.yM / plot.maxY) * plot.height;
+
+  context.save();
+  context.beginPath();
+  context.arc(x, y, 5, 0, Math.PI * 2);
+  context.fillStyle = "#cbf27a";
+  context.shadowColor = "#cbf27a";
+  context.shadowBlur = 16;
+  context.fill();
+  context.restore();
+}
+
 function draw(progress = 1) {
   const bounds = canvas.getBoundingClientRect();
   if (bounds.width === 0 || !idealTrajectory || !dragTrajectory) return;
@@ -119,6 +137,7 @@ function draw(progress = 1) {
   drawGrid(width, height, plot);
   drawPath(idealTrajectory.points, plot, "#9aa8a0", true, progress);
   drawPath(dragTrajectory.points, plot, "#cbf27a", false, progress);
+  drawProjectileMarker(dragTrajectory.points, plot, progress);
 }
 
 function updateOutputs(parameters) {
@@ -170,6 +189,43 @@ function animate() {
   animationFrame = requestAnimationFrame(step);
 }
 
+function revealPage() {
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+  const targets = document.querySelectorAll([
+    ".projectile-hero-copy",
+    ".projectile-cover",
+    ".section-heading",
+    ".simulator-card",
+    ".simulator-note",
+    ".projectile-story > div",
+    ".story-step",
+    ".limits-section > .eyebrow",
+    ".limits-section > h2",
+    ".limits-grid > p",
+    ".safety-note",
+    ".limits-section > .text-link",
+  ].join(", "));
+  let hasPlayedTrajectory = false;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+
+      if (entry.target.matches(".simulator-card") && !hasPlayedTrajectory) {
+        hasPlayedTrajectory = true;
+        animate();
+      }
+    });
+  }, { threshold: 0.16 });
+
+  targets.forEach((target) => {
+    target.classList.add("motion-reveal");
+    observer.observe(target);
+  });
+}
+
 document.querySelector("#animate").addEventListener("click", animate);
 document.querySelector("#reset").addEventListener("click", () => {
   Object.entries(controls).forEach(([name, input]) => {
@@ -181,3 +237,4 @@ Object.values(controls).forEach((input) => input.addEventListener("input", updat
 window.addEventListener("resize", () => draw());
 
 update();
+revealPage();
