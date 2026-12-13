@@ -48,7 +48,8 @@ Preview it locally with:
 python -m http.server 8000 --directory site
 ```
 
-Run the browser physics tests with `node --test site/tests`.
+Run the browser physics tests with
+`node --test site/tests/projectile-physics.test.mjs`.
 
 The portfolio workflow checks local links and physics tests on changes, then
 checks public GitHub links weekly.
